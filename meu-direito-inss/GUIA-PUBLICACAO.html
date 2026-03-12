@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Guia de Publicação — Meu Direito INSS</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'DM Sans', sans-serif; background: #f5f0e8; color: #1a1a2e; max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: #0d1b2a; margin-bottom: 8px; }
+  .subtitle { color: #6b7280; font-size: 1rem; margin-bottom: 48px; }
+  .step { background: white; border-radius: 16px; padding: 28px 32px; margin-bottom: 20px; border: 1px solid rgba(201,168,76,0.2); box-shadow: 0 4px 20px rgba(13,27,42,0.06); }
+  .step-num { display: inline-block; background: #0d1b2a; color: #c9a84c; font-weight: 700; font-size: 0.8rem; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; letter-spacing: 0.05em; }
+  .step h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: #0d1b2a; margin-bottom: 10px; }
+  .step p { color: #4b5563; line-height: 1.7; font-size: 0.95rem; margin-bottom: 10px; }
+  .step p:last-child { margin-bottom: 0; }
+  .link { color: #c9a84c; font-weight: 600; text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+  .code { background: #0d1b2a; color: #e8c96a; padding: 12px 18px; border-radius: 10px; font-family: monospace; font-size: 0.9rem; margin: 12px 0; display: block; }
+  .tip { background: rgba(201,168,76,0.08); border-left: 3px solid #c9a84c; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #6b7280; margin-top: 12px; }
+  .warning { background: rgba(181,69,27,0.07); border-left: 3px solid #b5451b; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 0.88rem; color: #6b7280; margin-top: 12px; }
+  .done { background: linear-gradient(135deg, #0d1b2a, #1a2e45); color: white; border-radius: 16px; padding: 32px; text-align: center; margin-top: 32px; }
+  .done h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #c9a84c; margin-bottom: 10px; }
+  .done p { color: rgba(255,255,255,0.7); font-size: 0.95rem; }
+</style>
+</head>
+<body>
+
+<h1>🚀 Como publicar no Vercel</h1>
+<p class="subtitle">Guia simples e sem complicação — siga os passos abaixo</p>
+
+<div class="step">
+  <span class="step-num">PASSO 1</span>
+  <h2>📦 Crie uma conta gratuita no GitHub</h2>
+  <p>O GitHub é onde você vai guardar os arquivos do site. É gratuito.</p>
+  <p>➡️ Acesse <a class="link" href="https://github.com" target="_blank">github.com</a> e clique em <strong>"Sign up"</strong>. Crie sua conta normalmente.</p>
+  <div class="tip">💡 Dica: Use o mesmo e-mail que você usa no dia a dia.</div>
+</div>
+
+<div class="step">
+  <span class="step-num">PASSO 2</span>
+  <h2>📁 Crie um novo repositório (pasta) no GitHub</h2>
+  <p>Depois de entrar no GitHub:</p>
+  <p>1. Clique no botão verde <strong>"New"</strong> (ou no símbolo <strong>+</strong> no topo)</p>
+  <p>2. Em "Repository name", escreva: <code class="code">meu-direito-inss</code></p>
+  <p>3. Deixe marcado como <strong>Public</strong></p>
+  <p>4. Clique em <strong>"Create repository"</strong></p>
+</div>
+
+<div class="step">
+  <span class="step-num">PASSO 3</span>
+  <h2>📤 Faça upload dos arquivos</h2>
+  <p>Na página do repositório que acabou de criar:</p>
+  <p>1. Clique em <strong>"uploading an existing file"</strong> (link azul no meio da página)</p>
+  <p>2. Arraste os arquivos que você baixou (<strong>todos os 3</strong>):</p>
+  <p>&nbsp;&nbsp;&nbsp;• <code>public/index.html</code></p>
+  <p>&nbsp;&nbsp;&nbsp;• <code>api/chat.js</code></p>
+  <p>&nbsp;&nbsp;&nbsp;• <code>vercel.json</code></p>
+  <p>3. Clique em <strong>"Commit changes"</strong></p>
+  <div class="warning">⚠️ Importante: mantenha a estrutura de pastas exatamente como está nos arquivos.</div>
+</div>
+
+<div class="step">
+  <span class="step-num">PASSO 4</span>
+  <h2>🌐 Conecte ao Vercel</h2>
+  <p>1. Acesse <a class="link" href="https://vercel.com" target="_blank">vercel.com</a> e clique em <strong>"Sign up"</strong></p>
+  <p>2. Escolha <strong>"Continue with GitHub"</strong> — isso conecta os dois</p>
+  <p>3. Clique em <strong>"Add New Project"</strong></p>
+  <p>4. Selecione o repositório <strong>meu-direito-inss</strong> e clique em <strong>"Import"</strong></p>
+  <p>5. Na próxima tela, clique direto em <strong>"Deploy"</strong> — não mude nada</p>
+</div>
+
+<div class="step">
+  <span class="step-num">PASSO 5 — O MAIS IMPORTANTE</span>
+  <h2>🔑 Adicione sua API Key com segurança</h2>
+  <p>Depois do deploy, no painel do Vercel:</p>
+  <p>1. Clique no seu projeto <strong>meu-direito-inss</strong></p>
+  <p>2. Vá em <strong>Settings → Environment Variables</strong></p>
+  <p>3. No campo <strong>Name</strong>, escreva exatamente:</p>
+  <code class="code">ANTHROPIC_API_KEY</code>
+  <p>4. No campo <strong>Value</strong>, cole sua API Key (começa com <strong>sk-ant-...</strong>)</p>
+  <p>5. Clique em <strong>"Save"</strong></p>
+  <p>6. Volte em <strong>Deployments</strong> e clique em <strong>"Redeploy"</strong> para aplicar</p>
+  <div class="tip">🔐 Sua chave fica protegida no servidor — nenhum cliente consegue ver ela.</div>
+</div>
+
+<div class="step">
+  <span class="step-num">ONDE PEGAR SUA API KEY</span>
+  <h2>🗝️ Obtendo sua chave na Anthropic</h2>
+  <p>1. Acesse <a class="link" href="https://console.anthropic.com" target="_blank">console.anthropic.com</a></p>
+  <p>2. Clique em <strong>"API Keys"</strong> no menu lateral</p>
+  <p>3. Clique em <strong>"Create Key"</strong></p>
+  <p>4. Dê um nome (ex: "meu-direito-inss") e copie a chave gerada</p>
+  <div class="warning">⚠️ Guarde essa chave em lugar seguro — ela só aparece uma vez!</div>
+</div>
+
+<div class="done">
+  <h2>✅ Pronto! Seu site está no ar</h2>
+  <p>O Vercel te dará um link do tipo <strong>meu-direito-inss.vercel.app</strong><br>
+  Você pode compartilhar esse link com seus clientes ou conectar um domínio próprio.</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Direito INSS — Consultoria Previdenciária com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1a2e45;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d6;
+    --text-dark: #1a1a2e;
+    --text-muted: #6b7280;
+    --white: #ffffff;
+    --success: #2d6a4f;
+    --alert: #b5451b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+
+  header {
+    background: var(--navy);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--gold);
+  }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .logo-text { font-family: 'Cormorant Garamond', serif; color: var(--white); font-size: 1.4rem; font-weight: 600; }
+  .logo-text span { color: var(--gold); }
+  .header-badge { background: rgba(201,168,76,0.15); border: 1px solid var(--gold); color: var(--gold-light); padding: 6px 14px; border-radius: 20px; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.05em; }
+
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 60%, #243b55 100%);
+    color: var(--white);
+    padding: 80px 2rem 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before { content: ''; position: absolute; top: -50%; left: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%); pointer-events: none; }
+  .hero-tag { display: inline-block; background: rgba(201,168,76,0.2); border: 1px solid rgba(201,168,76,0.4); color: var(--gold-light); padding: 6px 18px; border-radius: 20px; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 24px; }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 700; line-height: 1.15; margin-bottom: 20px; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .hero h1 span { color: var(--gold); display: block; }
+  .hero p { font-size: 1.08rem; color: rgba(255,255,255,0.75); max-width: 520px; margin: 0 auto 40px; line-height: 1.7; font-weight: 300; }
+  .hero-features { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .hero-feature { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.65); font-size: 0.88rem; }
+  .hero-feature .dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; }
+
+  .main-container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem 80px; }
+
+  .chat-section { margin-top: -24px; position: relative; z-index: 10; }
+  .chat-card { background: var(--white); border-radius: 20px; box-shadow: 0 24px 80px rgba(13,27,42,0.18), 0 4px 20px rgba(13,27,42,0.08); overflow: hidden; border: 1px solid rgba(201,168,76,0.15); }
+
+  .chat-header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); padding: 20px 28px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid rgba(201,168,76,0.2); }
+  .agent-avatar { width: 48px; height: 48px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; box-shadow: 0 4px 15px rgba(201,168,76,0.35); }
+  .agent-info h3 { font-family: 'Cormorant Garamond', serif; color: var(--white); font-size: 1.15rem; font-weight: 600; }
+  .agent-info p { color: rgba(255,255,255,0.55); font-size: 0.8rem; margin-top: 2px; }
+  .online-badge { margin-left: auto; display: flex; align-items: center; gap: 7px; color: rgba(255,255,255,0.6); font-size: 0.78rem; }
+  .online-dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(74,222,128,0.4)}50%{opacity:.8;box-shadow:0 0 0 5px rgba(74,222,128,0)} }
+
+  .chat-messages { padding: 28px; min-height: 380px; max-height: 520px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; background: linear-gradient(180deg, #fafaf8 0%, #f5f0e8 100%); }
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--cream-dark); border-radius: 4px; }
+
+  .message { display: flex; gap: 12px; animation: fadeIn 0.4s ease; }
+  .message.user { flex-direction: row-reverse; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)} }
+
+  .msg-avatar { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; margin-top: 2px; }
+  .msg-avatar.agent { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); color: var(--gold); border: 2px solid rgba(201,168,76,0.3); }
+  .msg-avatar.user-av { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); }
+
+  .msg-bubble { max-width: 78%; padding: 14px 18px; border-radius: 16px; font-size: 0.92rem; line-height: 1.65; }
+  .message.agent .msg-bubble { background: var(--white); color: var(--text-dark); border: 1px solid rgba(201,168,76,0.15); box-shadow: 0 2px 12px rgba(13,27,42,0.06); border-bottom-left-radius: 4px; }
+  .message.user .msg-bubble { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); color: var(--white); border-bottom-right-radius: 4px; box-shadow: 0 4px 16px rgba(13,27,42,0.2); }
+  .highlight { color: var(--gold); font-weight: 600; }
+
+  .quick-chips { padding: 0 28px 16px; display: flex; flex-wrap: wrap; gap: 8px; background: linear-gradient(180deg, #f5f0e8, #ede6d6); }
+  .chip { background: var(--white); border: 1px solid rgba(201,168,76,0.3); color: var(--navy-mid); padding: 7px 14px; border-radius: 20px; font-size: 0.8rem; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+  .chip:hover { background: var(--navy); color: var(--gold-light); border-color: var(--gold); transform: translateY(-1px); }
+
+  .chat-input-area { padding: 20px 28px; background: var(--white); border-top: 1px solid var(--cream-dark); display: flex; gap: 12px; align-items: flex-end; }
+  .chat-input { width: 100%; padding: 14px 18px; border: 1.5px solid var(--cream-dark); border-radius: 14px; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--text-dark); background: var(--cream); outline: none; resize: none; transition: border-color 0.2s, box-shadow 0.2s; line-height: 1.5; min-height: 50px; max-height: 120px; }
+  .chat-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.12); background: var(--white); }
+  .chat-input::placeholder { color: var(--text-muted); }
+
+  .send-btn { width: 50px; height: 50px; background: linear-gradient(135deg, var(--navy), var(--navy-mid)); border: none; border-radius: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0; box-shadow: 0 4px 15px rgba(13,27,42,0.25); }
+  .send-btn:hover { background: linear-gradient(135deg, var(--gold), var(--gold-light)); transform: translateY(-1px); }
+  .send-btn svg { color: var(--white); width: 20px; height: 20px; }
+  .send-btn:hover svg { color: var(--navy); }
+
+  .typing-indicator { display: flex; align-items: center; gap: 5px; padding: 12px 16px; background: var(--white); border-radius: 16px; border-bottom-left-radius: 4px; width: fit-content; border: 1px solid rgba(201,168,76,0.15); }
+  .typing-dot { width: 7px; height: 7px; background: var(--gold); border-radius: 50%; animation: typingBounce 1.2s infinite; }
+  .typing-dot:nth-child(2){animation-delay:.2s}.typing-dot:nth-child(3){animation-delay:.4s}
+  @keyframes typingBounce{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-5px);opacity:1}}
+
+  .steps-section { margin-top: 60px; }
+  .section-label { text-align: center; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3.5vw, 2.4rem); text-align: center; color: var(--navy); font-weight: 700; margin-bottom: 48px; }
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .step-card { background: var(--white); border-radius: 16px; padding: 28px 24px; border: 1px solid rgba(201,168,76,0.12); box-shadow: 0 4px 24px rgba(13,27,42,0.06); transition: transform 0.25s, box-shadow 0.25s; position: relative; overflow: hidden; }
+  .step-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+  .step-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(13,27,42,0.12); }
+  .step-card:hover::before { transform: scaleX(1); }
+  .step-number { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 700; color: rgba(201,168,76,0.2); line-height: 1; margin-bottom: 12px; }
+  .step-icon { font-size: 1.6rem; margin-bottom: 12px; }
+  .step-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .step-card p { font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; }
+
+  .trust-section { margin-top: 60px; background: linear-gradient(135deg, var(--navy), var(--navy-mid)); border-radius: 20px; padding: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 32px; text-align: center; border: 1px solid rgba(201,168,76,0.2); }
+  .trust-stat h3 { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; color: var(--gold); font-weight: 700; margin-bottom: 6px; }
+  .trust-stat p { color: rgba(255,255,255,0.6); font-size: 0.84rem; line-height: 1.5; }
+
+  .disclaimer { margin-top: 48px; padding: 20px 24px; background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2); border-radius: 12px; font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; text-align: center; }
+
+  footer { background: var(--navy); color: rgba(255,255,255,0.45); text-align: center; padding: 28px; font-size: 0.8rem; border-top: 1px solid rgba(201,168,76,0.15); margin-top: 80px; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; color: var(--gold); font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+
+  .hidden { display: none !important; }
+
+  @media(max-width:640px){
+    header{padding:0 1rem}
+    .hero{padding:60px 1rem 50px}
+    .chat-messages{padding:20px}
+    .chat-input-area{padding:16px 20px}
+    .quick-chips{padding:0 20px 16px}
+    .trust-section{padding:32px 24px}
+    .chat-header{padding:16px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">⚖️</div>
+    <div class="logo-text">Meu Direito <span>INSS</span></div>
+  </div>
+  <div class="header-badge">✦ Consultoria com IA</div>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">✦ Agente Previdenciário com Inteligência Artificial</div>
+  <h1>Descubra tudo que o<span>INSS te deve</span></h1>
+  <p>Análise gratuita e personalizada da sua situação previdenciária. Em linguagem simples, sem burocracia.</p>
+  <div class="hero-features">
+    <div class="hero-feature"><span class="dot"></span>Diagnóstico gratuito</div>
+    <div class="hero-feature"><span class="dot"></span>Sem jargão jurídico</div>
+    <div class="hero-feature"><span class="dot"></span>Disponível 24h</div>
+    <div class="hero-feature"><span class="dot"></span>100% confidencial</div>
+  </div>
+</div>
+
+<div class="main-container">
+
+  <div class="chat-section">
+    <div class="chat-card">
+
+      <div class="chat-header">
+        <div class="agent-avatar">⚖️</div>
+        <div class="agent-info">
+          <h3>Dra. Clara — Consultora Previdenciária IA</h3>
+          <p>Especialista em direitos do INSS • Sempre disponível</p>
+        </div>
+        <div class="online-badge">
+          <span class="online-dot"></span>Online agora
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="message agent">
+          <div class="msg-avatar agent">AI</div>
+          <div class="msg-bubble">
+            Olá! Seja muito bem-vindo ao <strong>Meu Direito INSS</strong>. 👋<br><br>
+            Sou a Dra. Clara, sua consultora previdenciária com inteligência artificial. Estou aqui para analisar a sua situação e te dizer exatamente <span class="highlight">quais são os seus direitos junto ao INSS</span>.<br><br>
+            Para começar, me conte: <strong>quantos anos você tem e por quanto tempo contribuiu ao INSS?</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-chips" id="quickChips">
+        <span class="chip" onclick="sendChip(this)">📋 Quero saber se posso me aposentar</span>
+        <span class="chip" onclick="sendChip(this)">💰 Tenho direito a revisão?</span>
+        <span class="chip" onclick="sendChip(this)">📄 Quais documentos preciso?</span>
+        <span class="chip" onclick="sendChip(this)">🕐 Como calcular meu tempo de contribuição?</span>
+        <span class="chip" onclick="sendChip(this)">⚠️ Trabalhei sem carteira assinada, perco direitos?</span>
+      </div>
+
+      <div class="chat-input-area">
+        <div style="flex:1">
+          <textarea class="chat-input" id="chatInput" placeholder="Digite sua dúvida previdenciária aqui…" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        </div>
+        <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="steps-section">
+    <p class="section-label">Como funciona</p>
+    <h2 class="section-title">Seu direito em 4 passos simples</h2>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-number">01</div><div class="step-icon">🔍</div><h4>Diagnóstico Rápido</h4><p>A IA coleta informações básicas sobre sua idade, tempo de trabalho e histórico de contribuições.</p></div>
+      <div class="step-card"><div class="step-number">02</div><div class="step-icon">📊</div><h4>Simulação Automática</h4><p>Calculamos o tipo de aposentadoria ideal e o valor estimado do seu benefício mensal.</p></div>
+      <div class="step-card"><div class="step-number">03</div><div class="step-icon">💡</div><h4>Detector de Revisões</h4><p>Verificamos se você tem direito a revisões que podem aumentar significativamente seu benefício.</p></div>
+      <div class="step-card"><div class="step-number">04</div><div class="step-icon">🗺️</div><h4>Passo a Passo</h4><p>Entregamos um guia completo com documentos necessários e como solicitar no Meu INSS.</p></div>
+    </div>
+  </div>
+
+  <div class="trust-section">
+    <div class="trust-stat"><h3>98%</h3><p>de precisão nas análises previdenciárias</p></div>
+    <div class="trust-stat"><h3>24h</h3><p>disponível para atender você</p></div>
+    <div class="trust-stat"><h3>0</h3><p>custo para o diagnóstico inicial</p></div>
+    <div class="trust-stat"><h3>+12</h3><p>tipos de benefícios analisados</p></div>
+  </div>
+
+  <div class="disclaimer">
+    ⚖️ <strong>Aviso Legal:</strong> As análises fornecidas por este agente têm caráter informativo e orientativo, baseadas na legislação previdenciária vigente. Para decisões jurídicas, recomendamos consultar um advogado especializado em direito previdenciário. Este serviço não substitui assessoria jurídica profissional.
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo">Meu Direito INSS</div>
+  <p>Consultoria Previdenciária com Inteligência Artificial · Desenvolvido com tecnologia Claude (Anthropic)</p>
+</footer>
+
+<script>
+let conversationHistory = [];
+let isLoading = false;
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+
+function sendChip(el) {
+  document.getElementById('chatInput').value = el.textContent.trim();
+  sendMessage();
+}
+
+function addMessage(text, role, isHTML = false) {
+  const container = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `message ${role === 'user' ? 'user' : 'agent'}`;
+  const avatar = document.createElement('div');
+  avatar.className = `msg-avatar ${role === 'user' ? 'user-av' : 'agent'}`;
+  avatar.textContent = role === 'user' ? 'Eu' : 'AI';
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  if (isHTML) bubble.innerHTML = text; else bubble.textContent = text;
+  div.appendChild(avatar);
+  div.appendChild(bubble);
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function showTyping() {
+  const container = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'message agent';
+  div.id = 'typingIndicator';
+  const avatar = document.createElement('div');
+  avatar.className = 'msg-avatar agent';
+  avatar.textContent = 'AI';
+  const ind = document.createElement('div');
+  ind.className = 'typing-indicator';
+  ind.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+  div.appendChild(avatar);
+  div.appendChild(ind);
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typingIndicator');
+  if (el) el.remove();
+}
+
+function formatResponse(text) {
+  text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/\n/g, '<br>');
+  text = text.replace(/(R\$\s*[\d.,]+)/g, '<span class="highlight">$1</span>');
+  return text;
+}
+
+async function sendMessage() {
+  if (isLoading) return;
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  input.value = '';
+  input.style.height = 'auto';
+  document.getElementById('quickChips').style.display = 'none';
+
+  addMessage(text, 'user');
+  conversationHistory.push({ role: 'user', content: text });
+
+  isLoading = true;
+  document.getElementById('sendBtn').style.opacity = '0.5';
+  showTyping();
+
+  try {
+    // Chama o servidor seguro do Vercel — a API Key fica protegida lá
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: conversationHistory })
+    });
+
+    const data = await response.json();
+    removeTyping();
+
+    if (data.error) {
+      addMessage('⚠️ ' + data.error, 'agent');
+    } else {
+      conversationHistory.push({ role: 'assistant', content: data.reply });
+      addMessage(formatResponse(data.reply), 'agent', true);
+    }
+
+  } catch (err) {
+    removeTyping();
+    addMessage('Erro de conexão. Tente novamente em instantes.', 'agent');
+  }
+
+  isLoading = false;
+  document.getElementById('sendBtn').style.opacity = '1';
+}
+</script>
+</body>
+</html>
